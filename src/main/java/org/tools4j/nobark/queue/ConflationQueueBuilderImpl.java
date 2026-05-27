@@ -35,42 +35,41 @@ import java.util.function.Supplier;
  * @param <K> the conflation key type
  * @param <V> the value type
  */
-class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
+class ConflationQueueBuilderImpl<K, V> implements ConflationQueueBuilder<K, V> {
 
-    private final CqFactory<K,V> cqFactory;
+    private final CqFactory<K, V> cqFactory;
 
     private Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier = () -> AppenderListener.NOOP;
+
     private Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier = () -> PollerListener.NOOP;
 
-    private ConflationQueueBuilderImpl(final CqFactory<K,V> cqFactory) {
+    private ConflationQueueBuilderImpl(final CqFactory<K, V> cqFactory) {
         this.cqFactory = Objects.requireNonNull(cqFactory);
     }
 
     @Override
     public ConflationQueueBuilder<K, V> withAppenderListener(final Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier) {
-        this.appenderListenerSupplier = Objects.requireNonNull(listenerSupplier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConflationQueueBuilder<K, V> withPollerListener(final Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier) {
-        this.pollerListenerSupplier = Objects.requireNonNull(listenerSupplier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ExchangeConflationQueueBuilder<K,V> withExchangeValueSupport() {
-        return new EvictConflationQueueBuilder();
+    public ExchangeConflationQueueBuilder<K, V> withExchangeValueSupport() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExchangeConflationQueueBuilder<K, V> withMerging(final Merger<? super K, V> merger) {
-        return new MergeConflationQueueBuilder(merger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ConflationQueue<K,V> build(final Supplier<? extends Queue<Object>> queueFactory) {
-        return cqFactory.atomicQueue(queueFactory, appenderListenerSupplier, pollerListenerSupplier);
+    public ConflationQueue<K, V> build(final Supplier<? extends Queue<Object>> queueFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +78,8 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
      * @param <K> the conflation key type
      * @param <V> the value type
      */
-    interface CqFactory<K,V> {
+    interface CqFactory<K, V> {
+
         /**
          * Factory method for {@link AtomicConflationQueue}
          * @param queueFactory factory for the backing queue
@@ -87,9 +87,8 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
          * @param pollerListenerSupplier    supplier acting as poller listener factory
          * @return a new {@link AtomicConflationQueue} instance
          */
-        AtomicConflationQueue<K,V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                               Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                               Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
+        AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
+
         /**
          * Factory method for {@link EvictConflationQueue}.
          * @param queueFactory factory for the backing queue
@@ -97,9 +96,8 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
          * @param pollerListenerSupplier    supplier acting as poller listener factory
          * @return a new {@link EvictConflationQueue} instance
          */
-        EvictConflationQueue<K,V> evictQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
+        EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
+
         /**
          * Factory method for {@link MergeConflationQueue}.
          * @param queueFactory  factory for the backing queue
@@ -108,10 +106,7 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
          * @param pollerListenerSupplier    supplier acting as poller listener factory
          * @return a new {@link MergeConflationQueue} instance
          */
-        MergeConflationQueue<K,V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                             Merger<? super K, V> merger,
-                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
+        MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory, Merger<? super K, V> merger, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier);
     }
 
     /**
@@ -120,29 +115,24 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
      * @param <K> the conflation key type
      * @param <V> the value type
      */
-    static class DefaultBuilder<K,V> extends ConflationQueueBuilderImpl<K,V> {
+    static class DefaultBuilder<K, V> extends ConflationQueueBuilderImpl<K, V> {
+
         DefaultBuilder() {
             super(new CqFactory<K, V>() {
+
                 @Override
-                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                               Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                               Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new AtomicConflationQueue<>(queueFactory, appenderListenerSupplier.get(), pollerListenerSupplier.get());
+                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new EvictConflationQueue<>(queueFactory, appenderListenerSupplier, pollerListenerSupplier);
+                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Merger<? super K, V> merger,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new MergeConflationQueue<>(queueFactory, merger, appenderListenerSupplier, pollerListenerSupplier);
+                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory, Merger<? super K, V> merger, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
@@ -154,29 +144,24 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
      * @param <K> the conflation key type
      * @param <V> the value type
      */
-    static class EntryMapFactoryBuilder<K,V> extends ConflationQueueBuilderImpl<K,V> {
-        EntryMapFactoryBuilder(final Supplier<? extends Map<Object,Object>> entryMapFactory) {
+    static class EntryMapFactoryBuilder<K, V> extends ConflationQueueBuilderImpl<K, V> {
+
+        EntryMapFactoryBuilder(final Supplier<? extends Map<Object, Object>> entryMapFactory) {
             super(new CqFactory<K, V>() {
+
                 @Override
-                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                               Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                               Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new AtomicConflationQueue<>(queueFactory, entryMapFactory, appenderListenerSupplier.get(), pollerListenerSupplier.get());
+                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new EvictConflationQueue<>(queueFactory, entryMapFactory, appenderListenerSupplier, pollerListenerSupplier);
+                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Merger<? super K, V> merger,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new MergeConflationQueue<>(queueFactory, entryMapFactory, merger, appenderListenerSupplier, pollerListenerSupplier);
+                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory, Merger<? super K, V> merger, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
@@ -188,29 +173,24 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
      * @param <K> the conflation key type
      * @param <V> the value type
      */
-    static class EnumKeyBuilder<K extends Enum<K>,V> extends ConflationQueueBuilderImpl<K,V> {
+    static class EnumKeyBuilder<K extends Enum<K>, V> extends ConflationQueueBuilderImpl<K, V> {
+
         EnumKeyBuilder(final Class<K> enumConflationKeyClass) {
             super(new CqFactory<K, V>() {
+
                 @Override
-                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                               Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                               Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return AtomicConflationQueue.forEnumConflationKey(queueFactory, enumConflationKeyClass, appenderListenerSupplier.get(), pollerListenerSupplier.get());
+                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return EvictConflationQueue.forEnumConflationKey(queueFactory, enumConflationKeyClass, appenderListenerSupplier, pollerListenerSupplier);
+                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Merger<? super K, V> merger,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return MergeConflationQueue.forEnumConflationKey(queueFactory, merger, enumConflationKeyClass, appenderListenerSupplier, pollerListenerSupplier);
+                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory, Merger<? super K, V> merger, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
@@ -222,29 +202,24 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
      * @param <K> the conflation key type
      * @param <V> the value type
      */
-    static class DeclaredKeysBuilder<K,V> extends ConflationQueueBuilderImpl<K,V> {
+    static class DeclaredKeysBuilder<K, V> extends ConflationQueueBuilderImpl<K, V> {
+
         DeclaredKeysBuilder(final List<? extends K> allConflationKeys) {
             super(new CqFactory<K, V>() {
+
                 @Override
-                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                               Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                               Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new AtomicConflationQueue<>(queueFactory, allConflationKeys, appenderListenerSupplier.get(), pollerListenerSupplier.get());
+                public AtomicConflationQueue<K, V> atomicQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new EvictConflationQueue<>(queueFactory, allConflationKeys, appenderListenerSupplier, pollerListenerSupplier);
+                public EvictConflationQueue<K, V> evictQueue(Supplier<? extends Queue<Object>> queueFactory, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
-                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory,
-                                                             Merger<? super K, V> merger,
-                                                             Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                             Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-                    return new MergeConflationQueue<>(queueFactory, merger, allConflationKeys, appenderListenerSupplier, pollerListenerSupplier);
+                public MergeConflationQueue<K, V> mergeQueue(Supplier<? extends Queue<Object>> queueFactory, Merger<? super K, V> merger, Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
@@ -253,50 +228,48 @@ class ConflationQueueBuilderImpl<K,V> implements ConflationQueueBuilder<K,V> {
     /**
      * Builder for {@link EvictConflationQueue}.
      */
-    class EvictConflationQueueBuilder implements ExchangeConflationQueueBuilder<K,V> {
+    class EvictConflationQueueBuilder implements ExchangeConflationQueueBuilder<K, V> {
+
         @Override
         public EvictConflationQueueBuilder withAppenderListener(final Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier) {
-            ConflationQueueBuilderImpl.this.withAppenderListener(listenerSupplier);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EvictConflationQueueBuilder withPollerListener(final Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier) {
-            ConflationQueueBuilderImpl.this.withPollerListener(listenerSupplier);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ExchangeConflationQueue<K, V> build(final Supplier<? extends Queue<Object>> queueFactory) {
-            return cqFactory.evictQueue(queueFactory, appenderListenerSupplier, pollerListenerSupplier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * Builder for {@link MergeConflationQueue}.
      */
-    class MergeConflationQueueBuilder implements ExchangeConflationQueueBuilder<K,V> {
+    class MergeConflationQueueBuilder implements ExchangeConflationQueueBuilder<K, V> {
+
         private final Merger<? super K, V> merger;
+
         MergeConflationQueueBuilder(final Merger<? super K, V> merger) {
             this.merger = Objects.requireNonNull(merger);
         }
+
         @Override
         public MergeConflationQueueBuilder withAppenderListener(final Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier) {
-            ConflationQueueBuilderImpl.this.withAppenderListener(listenerSupplier);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MergeConflationQueueBuilder withPollerListener(final Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier) {
-            ConflationQueueBuilderImpl.this.withPollerListener(listenerSupplier);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public MergeConflationQueue<K, V> build(final Supplier<? extends Queue<Object>> queueFactory) {
-            return cqFactory.mergeQueue(queueFactory, merger, appenderListenerSupplier, pollerListenerSupplier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
-
     }
 }

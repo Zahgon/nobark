@@ -29,6 +29,7 @@ package org.tools4j.nobark.run;
  */
 @FunctionalInterface
 public interface Stoppable extends AutoCloseable {
+
     /**
      * Stops the service.
      * <p>
@@ -42,6 +43,6 @@ public interface Stoppable extends AutoCloseable {
      * Invocation has no additional effect if already stopped.
      */
     default void close() {
-        stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

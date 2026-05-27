@@ -36,12 +36,13 @@ import java.util.function.Function;
  * @param <K> the type of the conflation key
  * @param <V> the type of values in the queue
  */
-public interface ExchangeConflationQueue<K,V> extends ConflationQueue<K,V> {
-    @Override
-    Appender<K,V> appender();
+public interface ExchangeConflationQueue<K, V> extends ConflationQueue<K, V> {
 
     @Override
-    ExchangePoller<K,V> poller();
+    Appender<K, V> appender();
+
+    @Override
+    ExchangePoller<K, V> poller();
 
     /**
      * Poller object used by the consumer to poll values;  exchange poller adds functionality for exchanging values with
@@ -51,7 +52,8 @@ public interface ExchangeConflationQueue<K,V> extends ConflationQueue<K,V> {
      * @param <V> the type of values in the queue
      */
     @FunctionalInterface
-    interface ExchangePoller<K, V> extends Poller<K,V> {
+    interface ExchangePoller<K, V> extends Poller<K, V> {
+
         /**
          * Polls the queue passing an unused value in exchange to the queue.  The given consumer is invoked with
          * conflation key and polled value if the queue was non-empty and the value is returned.  If the queue was
@@ -79,12 +81,12 @@ public interface ExchangeConflationQueue<K,V> extends ConflationQueue<K,V> {
          * @return the polled value, or null if the queue was empty
          */
         default V poll(final V exchange) {
-            return poll((k,v) -> {}, exchange);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         default V poll(final BiConsumer<? super K, ? super V> consumer) {
-            return poll(consumer, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -99,27 +101,8 @@ public interface ExchangeConflationQueue<K,V> extends ConflationQueue<K,V> {
      * @param <V> the type of values in the queue
      * @return a null-safe version of the queue that never returns null values when enqueuing values
      */
-    static <K,V> ExchangeConflationQueue<K, V> nullSafe(final ExchangeConflationQueue<K,V> unsafeQueue,
-                                                        final Function<? super K, ? extends V> valueFactory) {
-        Objects.requireNonNull(unsafeQueue);
-        Objects.requireNonNull(valueFactory);
-        return new ExchangeConflationQueue<K, V>() {
-            final ThreadLocal<Appender<K,V>> appender = ThreadLocal.withInitial(() -> nullSafe(unsafeQueue.appender(), valueFactory));
-            @Override
-            public Appender<K, V> appender() {
-                return appender.get();
-            }
-
-            @Override
-            public ExchangePoller<K, V> poller() {
-                return unsafeQueue.poller();
-            }
-
-            @Override
-            public int size() {
-                return unsafeQueue.size();
-            }
-        };
+    static <K, V> ExchangeConflationQueue<K, V> nullSafe(final ExchangeConflationQueue<K, V> unsafeQueue, final Function<? super K, ? extends V> valueFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,15 +116,7 @@ public interface ExchangeConflationQueue<K,V> extends ConflationQueue<K,V> {
      * @param <V> the type of values in the queue
      * @return a null-safe version of the appender that never returns null values when enqueuing values
      */
-    static <K,V> Appender<K, V> nullSafe(final Appender<K,V> unsafeAppender,
-                                         final Function<? super K, ? extends V> valueFactory) {
-        Objects.requireNonNull(unsafeAppender);
-        Objects.requireNonNull(valueFactory);
-        return (k, v) -> {
-            final V value = unsafeAppender.enqueue(k, v);
-            return value == null ?
-                    Objects.requireNonNull(valueFactory.apply(k), "value factory returned null") :
-                    value;
-        };
+    static <K, V> Appender<K, V> nullSafe(final Appender<K, V> unsafeAppender, final Function<? super K, ? extends V> valueFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

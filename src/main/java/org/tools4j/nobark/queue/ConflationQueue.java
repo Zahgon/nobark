@@ -34,7 +34,8 @@ import java.util.function.BiConsumer;
  * @param <K> the type of the conflation key
  * @param <V> the type of values in the queue
  */
-public interface ConflationQueue<K,V> {
+public interface ConflationQueue<K, V> {
+
     /**
      * Returns the appender object used by the producer to enqueue values.  Some conflation queue implementations return
      * thread-safe appender instances, other implementations return an instance per caller thread.  Hence it is highly
@@ -43,7 +44,7 @@ public interface ConflationQueue<K,V> {
      *
      * @return the appender object used to enqueue values
      */
-    Appender<K,V> appender();
+    Appender<K, V> appender();
 
     /**
      * Returns the poller object used by the consumer to poll values.  Some conflation queue implementations return
@@ -53,7 +54,7 @@ public interface ConflationQueue<K,V> {
      *
      * @return the poller object used to poll values
      */
-    Poller<K,V> poller();
+    Poller<K, V> poller();
 
     /**
      * Returns the number of elements in this queue.
@@ -77,7 +78,8 @@ public interface ConflationQueue<K,V> {
      * @param <K> the type of the conflation key
      * @param <V> the type of values in the queue
      */
-    interface Appender<K,V> {
+    interface Appender<K, V> {
+
         /**
          * Enqueue the specified value using the given conflation key.  If conflation occurred, the conflated value
          * is returned.  If no conflation occurs, null is returned, or for {@link ExchangeConflationQueue}
@@ -98,6 +100,7 @@ public interface ConflationQueue<K,V> {
      * @param <V> the type of values in the queue
      */
     interface Poller<K, V> {
+
         /**
          * Polls the queue passing a consumer which is invoked with conflation key and polled value if the queue was
          * non-empty.  Returns the polled value if any value was present in the queue, or null if the queue was empty.
@@ -113,7 +116,7 @@ public interface ConflationQueue<K,V> {
          * @return the polled value, or null if the queue was empty
          */
         default V poll() {
-            return poll((k,v) -> {});
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

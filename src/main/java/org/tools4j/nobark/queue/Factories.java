@@ -42,11 +42,7 @@ final class Factories {
      * @return a typed queue
      */
     static <V> Queue<V> createQueue(final Supplier<? extends Queue<Object>> factory) {
-        //NOTE: casting a queue that takes objects to a specific typed queue is fine as long as we only add those typed
-        //      values to the queue
-        @SuppressWarnings({"unchecked"})
-        final Queue<V> typed = (Queue<V>)factory.get();
-        return typed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,12 +54,8 @@ final class Factories {
      * @param <V> the map value type
      * @return a typed map
      */
-    static <K,V> Map<K,V> createMap(final Supplier<? extends Map<Object,Object>> factory) {
-        //NOTE: casting a map that takes object keys/values to a specific typed map is fine as long as we only put those
-        //      typed keys and values to the map
-        @SuppressWarnings({"unchecked"})
-        final Map<K,V> typed = (Map<K,V>)factory.get();
-        return typed;
+    static <K, V> Map<K, V> createMap(final Supplier<? extends Map<Object, Object>> factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Factories() {

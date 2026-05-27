@@ -37,8 +37,10 @@ import java.util.function.Supplier;
  * @param <K> the conflation key type
  * @param <V> the value type
  */
-final class Entry<K,V> {
+final class Entry<K, V> {
+
     final K key;
+
     final AtomicReference<V> value;
 
     /**
@@ -49,7 +51,8 @@ final class Entry<K,V> {
      */
     Entry(final K key, final V value) {
         this.key = Objects.requireNonNull(key);
-        this.value = new AtomicReference<>(value);//nulls allowed for value
+        //nulls allowed for value
+        this.value = new AtomicReference<>(value);
     }
 
     /**
@@ -61,15 +64,8 @@ final class Entry<K,V> {
      * @param <V> the value type
      * @return the map initialized with new values for all keys
      */
-    static <K,V> Map<K,Entry<K,V>> eagerlyInitialiseEntryMap(final List<? extends K> allKeys,
-                                                             final Supplier<V> valueFactory) {
-        final Map<K,Entry<K,V>> entryMap = new HashMap<>((int)Math.ceil(allKeys.size() / 0.75));
-        //noinspection ForLoopReplaceableByForEach (we intentionally use index here to avoid iterator garbage)
-        for (int i = 0; i < allKeys.size(); i++) {
-            final K key = allKeys.get(i);
-            entryMap.put(key, new Entry<>(key, valueFactory.get()));
-        }
-        return entryMap;
+    static <K, V> Map<K, Entry<K, V>> eagerlyInitialiseEntryMap(final List<? extends K> allKeys, final Supplier<V> valueFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,13 +77,7 @@ final class Entry<K,V> {
      * @param <V> the value type
      * @return the enum map initialized with new values for all key constants
      */
-    static <K extends Enum<K>,V> Map<K,Entry<K,V>> eagerlyInitialiseEntryEnumMap(final Class<K> keyClass,
-                                                                                 final Supplier<V> valueFactory) {
-        final EnumMap<K, Entry<K,V>> entryMap = new EnumMap<>(keyClass);
-        //NOTE: we create garbage when getting enum constants, but escape analysis most likely eliminates this
-        for (final K key : keyClass.getEnumConstants()) {
-            entryMap.put(key, new Entry<>(key, valueFactory.get()));
-        }
-        return entryMap;
+    static <K extends Enum<K>, V> Map<K, Entry<K, V>> eagerlyInitialiseEntryEnumMap(final Class<K> keyClass, final Supplier<V> valueFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,7 +24,6 @@
 package org.tools4j.nobark.loop;
 
 import org.tools4j.nobark.run.ShutdownableThread;
-
 import java.util.Objects;
 import java.util.concurrent.ThreadFactory;
 
@@ -35,6 +34,7 @@ import java.util.concurrent.ThreadFactory;
  */
 @FunctionalInterface
 public interface StepProvider {
+
     /**
      * Returns a step for normal or shutdown use.
      *
@@ -50,7 +50,7 @@ public interface StepProvider {
      * @return a step for use during the normal phase
      */
     static Step normalStep(final StepProvider supplier) {
-        return supplier.provide(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,9 +60,8 @@ public interface StepProvider {
      * @return a step for use during the shutdown phase
      */
     static Step shutdownStep(final StepProvider supplier) {
-        return supplier.provide(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns a provider for the given step used for both normal and shutdown phase.
@@ -71,8 +70,7 @@ public interface StepProvider {
      * @return a provider that always returns the given step
      */
     static StepProvider alwaysProvide(final Step step) {
-        Objects.requireNonNull(step);
-        return forShutdown -> step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +81,6 @@ public interface StepProvider {
      * @return a provider that returns the given step for normal phase and a no-OP for the shutdown phase
      */
     static StepProvider silenceDuringShutdown(final Step step) {
-        Objects.requireNonNull(step);
-        return forShutdown -> forShutdown ? Step.NO_OP : step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

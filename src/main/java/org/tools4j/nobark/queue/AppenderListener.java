@@ -36,11 +36,13 @@ import java.util.function.Supplier;
  * @param <V> the type of values in the queue
  */
 @FunctionalInterface
-public interface AppenderListener<K,V> {
+public interface AppenderListener<K, V> {
+
     /**
      * The type of conflation that occurred when an element was enqueued.
      */
     enum Conflation {
+
         /**
          * No conflation occurred, that is, no other value with the same conflation key exists in the queue at the
          * time of enqueueing the value.
@@ -73,7 +75,8 @@ public interface AppenderListener<K,V> {
     /**
      * Constant for a no-op listener.
      */
-    AppenderListener<Object,Object> NOOP = (q, k, v, o, c) -> {};
+    AppenderListener<Object, Object> NOOP = (q, k, v, o, c) -> {
+    };
 
     /**
      * Creates an appender listener that delegates to thread-local listener instances created on demand by the given
@@ -85,9 +88,8 @@ public interface AppenderListener<K,V> {
      * @param <V> the type of values in the queue
      * @return a listener that delegates to thread-local listener instances
      */
-    static <K,V> AppenderListener<K,V> threadLocal(final Supplier<? extends AppenderListener<K,V>> listenerSupplier) {
-        final ThreadLocal<AppenderListener<K,V>> threadLocal = ThreadLocal.withInitial(listenerSupplier);
-        return (q,k,v,o,c) -> threadLocal.get().enqueued(q,k,v,o,c);
+    static <K, V> AppenderListener<K, V> threadLocal(final Supplier<? extends AppenderListener<K, V>> listenerSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +102,7 @@ public interface AppenderListener<K,V> {
      * @param <L> the appender listener (sub-)type
      * @return a supplier creating thread-local listener instances
      */
-    static <L extends AppenderListener<?,?>> Supplier<L> threadLocalSupplier(final Supplier<L> listenerSupplier) {
-        return ThreadLocal.withInitial(listenerSupplier)::get;
+    static <L extends AppenderListener<?, ?>> Supplier<L> threadLocalSupplier(final Supplier<L> listenerSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

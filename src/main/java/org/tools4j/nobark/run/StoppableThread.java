@@ -24,7 +24,6 @@
 package org.tools4j.nobark.run;
 
 import sun.misc.Contended;
-
 import java.util.Objects;
 import java.util.concurrent.ThreadFactory;
 
@@ -33,8 +32,11 @@ import java.util.concurrent.ThreadFactory;
  * The thread is started immediately upon construction and it can be stopped via stop or auto-close method.
  */
 public class StoppableThread implements ThreadLike {
+
     private final RunnableFactory runnableFactory;
+
     private final Thread thread;
+
     @Contended
     private volatile boolean running;
 
@@ -61,7 +63,7 @@ public class StoppableThread implements ThreadLike {
      * @return the newly created and started stoppable thread
      */
     public static StoppableThread start(final RunnableFactory runnableFactory, final ThreadFactory threadFactory) {
-        return new StoppableThread(runnableFactory, threadFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void run() {
@@ -75,25 +77,21 @@ public class StoppableThread implements ThreadLike {
 
     @Override
     public Thread.State threadState() {
-        return thread.getState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        running = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void join(final long millis) {
-        try {
-            thread.join(millis);
-        } catch (final InterruptedException e) {
-            throw new IllegalStateException("Join interrupted for thread " + thread);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return thread.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,7 +30,9 @@ package org.tools4j.nobark.loop;
 @FunctionalInterface
 public interface IdleStrategy {
 
-    /** Invoked if no work was done */
+    /**
+     * Invoked if no work was done
+     */
     void idle();
 
     /**
@@ -40,28 +42,29 @@ public interface IdleStrategy {
      * @param  workDone true if some work was performed
      */
     default void idle(final boolean workDone) {
-        if (workDone) {
-            reset();
-        } else {
-            idle();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Invoked if some work was performed and an idle strategy should reset to prepare for the next idle phase */
-    default void reset() {}
+    /**
+     * Invoked if some work was performed and an idle strategy should reset to prepare for the next idle phase
+     */
+    default void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Idle strategy that performs a no-OP, that is, an idle loop will essentially become a busy-spin loop.
      */
     IdleStrategy NO_OP = new IdleStrategy() {
+
         @Override
         public void idle() {
-            //no op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void idle(final boolean workDone) {
-            //no op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

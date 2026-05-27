@@ -36,7 +36,7 @@ import java.util.function.Supplier;
  * @param <K> the type of the conflation key
  * @param <V> the type of elements in the queue
  */
-public interface ConflationQueueBuilder<K,V> {
+public interface ConflationQueueBuilder<K, V> {
 
     /**
      * Creates an initial builder;  use this method only when conflation keys are not known in advance
@@ -45,8 +45,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> builder() {
-        return new ConflationQueueBuilderImpl.DefaultBuilder<>();
+    static <K, V> ConflationQueueBuilder<K, V> builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,9 +58,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> builder(@SuppressWarnings("unused") final Class<K> keyType,
-                                                     @SuppressWarnings("unused") final Class<V> valueType) {
-        return new ConflationQueueBuilderImpl.DefaultBuilder<>();
+    static <K, V> ConflationQueueBuilder<K, V> builder(@SuppressWarnings("unused") final Class<K> keyType, @SuppressWarnings("unused") final Class<V> valueType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +71,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> builder(final Supplier<? extends Map<Object,Object>> entryMapFactory) {
-        return new ConflationQueueBuilderImpl.EntryMapFactoryBuilder<>(entryMapFactory);
+    static <K, V> ConflationQueueBuilder<K, V> builder(final Supplier<? extends Map<Object, Object>> entryMapFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,10 +86,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> builder(@SuppressWarnings("unused") final Class<K> keyType,
-                                                     @SuppressWarnings("unused") final Class<V> valueType,
-                                                     final Supplier<? extends Map<Object,Object>> entryMapFactory) {
-        return new ConflationQueueBuilderImpl.EntryMapFactoryBuilder<>(entryMapFactory);
+    static <K, V> ConflationQueueBuilder<K, V> builder(@SuppressWarnings("unused") final Class<K> keyType, @SuppressWarnings("unused") final Class<V> valueType, final Supplier<? extends Map<Object, Object>> entryMapFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,9 +99,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @return a new builder
      */
     @SafeVarargs
-    static <K,V> ConflationQueueBuilder<K,V> declareAllConflationKeys(final K... allConflationKeys) {
-        //NOTE: this creates garbage
-        return declareAllConflationKeys(Arrays.asList(allConflationKeys));
+    static <K, V> ConflationQueueBuilder<K, V> declareAllConflationKeys(final K... allConflationKeys) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,8 +111,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> declareAllConflationKeys(final List<K> allConflationKeys) {
-        return new ConflationQueueBuilderImpl.DeclaredKeysBuilder<>(allConflationKeys);
+    static <K, V> ConflationQueueBuilder<K, V> declareAllConflationKeys(final List<K> allConflationKeys) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,9 +124,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K,V> ConflationQueueBuilder<K,V> declareAllConflationKeys(final List<K> allConflationKeys,
-                                                                      @SuppressWarnings("unused") final Class<V> valueType) {
-        return new ConflationQueueBuilderImpl.DeclaredKeysBuilder<>(allConflationKeys);
+    static <K, V> ConflationQueueBuilder<K, V> declareAllConflationKeys(final List<K> allConflationKeys, @SuppressWarnings("unused") final Class<V> valueType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +136,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K extends Enum<K>,V> ConflationQueueBuilder<K,V> forEnumConflationKey(final Class<K> keyType) {
-        return new ConflationQueueBuilderImpl.EnumKeyBuilder<>(keyType);
+    static <K extends Enum<K>, V> ConflationQueueBuilder<K, V> forEnumConflationKey(final Class<K> keyType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,9 +149,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <V> the type of elements in the queue
      * @return a new builder
      */
-    static <K extends Enum<K>,V> ConflationQueueBuilder<K,V> forEnumConflationKey(final Class<K> keyType,
-                                                                                  @SuppressWarnings("unused") final Class<V> valueType) {
-        return new ConflationQueueBuilderImpl.EnumKeyBuilder<>(keyType);
+    static <K extends Enum<K>, V> ConflationQueueBuilder<K, V> forEnumConflationKey(final Class<K> keyType, @SuppressWarnings("unused") final Class<V> valueType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +161,7 @@ public interface ConflationQueueBuilder<K,V> {
      * @param listenerSupplier  a listener supplier acting as listener factory
      * @return the builder
      */
-    ConflationQueueBuilder<K,V> withAppenderListener(Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier);
+    ConflationQueueBuilder<K, V> withAppenderListener(Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier);
 
     /**
      * Register a listener as created by the specified supplier when creating queue pollers.  The created listeners
@@ -177,7 +171,7 @@ public interface ConflationQueueBuilder<K,V> {
      * @param listenerSupplier  a listener supplier acting as listener factory
      * @return the builder
      */
-    ConflationQueueBuilder<K,V> withPollerListener(Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier);
+    ConflationQueueBuilder<K, V> withPollerListener(Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier);
 
     /**
      * Switch builder mode to create a conflation queue that allows exchanging of elements between the consumer and the
@@ -188,7 +182,7 @@ public interface ConflationQueueBuilder<K,V> {
      * @see EvictConflationQueue
      * @see #withMerging(Merger)
      */
-    ExchangeConflationQueueBuilder<K,V> withExchangeValueSupport();
+    ExchangeConflationQueueBuilder<K, V> withExchangeValueSupport();
 
     /**
      * Switch builder mode to create a conflation queue that supports merging of old and new values when conflation
@@ -200,7 +194,7 @@ public interface ConflationQueueBuilder<K,V> {
      * @see MergeConflationQueue
      * @see #withExchangeValueSupport()
      */
-    ExchangeConflationQueueBuilder<K,V> withMerging(Merger<? super K, V> merger);
+    ExchangeConflationQueueBuilder<K, V> withMerging(Merger<? super K, V> merger);
 
     /**
      * Builds and returns a new conflation queue instance using the given queue factory for the backing queue.  The
@@ -209,7 +203,7 @@ public interface ConflationQueueBuilder<K,V> {
      * @param queueFactory the factory to create the backing queue
      * @return a new conflation queue instance
      */
-    ConflationQueue<K,V> build(Supplier<? extends Queue<Object>> queueFactory);
+    ConflationQueue<K, V> build(Supplier<? extends Queue<Object>> queueFactory);
 
     /**
      * Builder for {@link ExchangeConflationQueue} subtypes.
@@ -217,7 +211,8 @@ public interface ConflationQueueBuilder<K,V> {
      * @param <K> the type of the conflation key
      * @param <V> the type of elements in the queue
      */
-    interface ExchangeConflationQueueBuilder<K,V> {
+    interface ExchangeConflationQueueBuilder<K, V> {
+
         /**
          * Register a listener as created by the specified supplier when creating queue appenders.  The created listeners
          * must be thread safe for multi-producer queues, e.g. consider using
@@ -226,7 +221,7 @@ public interface ConflationQueueBuilder<K,V> {
          * @param listenerSupplier  a listener supplier acting as listener factory
          * @return the builder
          */
-        ExchangeConflationQueueBuilder<K,V> withAppenderListener(Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier);
+        ExchangeConflationQueueBuilder<K, V> withAppenderListener(Supplier<? extends AppenderListener<? super K, ? super V>> listenerSupplier);
 
         /**
          * Register a listener as created by the specified supplier when creating queue pollers.  The created listeners
@@ -236,7 +231,7 @@ public interface ConflationQueueBuilder<K,V> {
          * @param listenerSupplier  a listener supplier acting as listener factory
          * @return the builder
          */
-        ExchangeConflationQueueBuilder<K,V> withPollerListener(Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier);
+        ExchangeConflationQueueBuilder<K, V> withPollerListener(Supplier<? extends PollerListener<? super K, ? super V>> listenerSupplier);
 
         /**
          * Builds and returns a new exchange conflation queue instance using the given queue factory for the backing
@@ -245,6 +240,6 @@ public interface ConflationQueueBuilder<K,V> {
          * @param queueFactory the factory to create the backing queue
          * @return a new exchange conflation queue instance
          */
-        ExchangeConflationQueue<K,V> build(Supplier<? extends Queue<Object>> queueFactory);
+        ExchangeConflationQueue<K, V> build(Supplier<? extends Queue<Object>> queueFactory);
     }
 }

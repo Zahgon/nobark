@@ -24,7 +24,6 @@
 package org.tools4j.nobark.queue;
 
 import sun.misc.Contended;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -48,21 +47,21 @@ import java.util.function.Supplier;
  * @param <K> the type of the conflation key
  * @param <V> the type of elements in the queue
  */
-public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
+public class EvictConflationQueue<K, V> implements ExchangeConflationQueue<K, V> {
 
-    private final Queue<Entry<K,MarkedValue<V>>> queue;
-    private final Map<K,Entry<K,MarkedValue<V>>> entryMap;
+    private final Queue<Entry<K, MarkedValue<V>>> queue;
 
-    private final ThreadLocal<Appender<K,V>> appender = ThreadLocal.withInitial(EvictQueueAppender::new);
-    private final ThreadLocal<ExchangePoller<K,V>> poller = ThreadLocal.withInitial(EvictQueuePoller::new);
+    private final Map<K, Entry<K, MarkedValue<V>>> entryMap;
+
+    private final ThreadLocal<Appender<K, V>> appender = ThreadLocal.withInitial(EvictQueueAppender::new);
+
+    private final ThreadLocal<ExchangePoller<K, V>> poller = ThreadLocal.withInitial(EvictQueuePoller::new);
 
     private final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier;
+
     private final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier;
 
-    private EvictConflationQueue(final Queue<Entry<K,MarkedValue<V>>> queue,
-                                 final Map<K,Entry<K,MarkedValue<V>>> entryMap,
-                                 final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                 final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+    private EvictConflationQueue(final Queue<Entry<K, MarkedValue<V>>> queue, final Map<K, Entry<K, MarkedValue<V>>> entryMap, final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
         this.queue = Objects.requireNonNull(queue);
         this.entryMap = Objects.requireNonNull(entryMap);
         this.appenderListenerSupplier = Objects.requireNonNull(appenderListenerSupplier);
@@ -85,9 +84,7 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param appenderListenerSupplier  a supplier for a listener to monitor the enqueue operations
      * @param pollerListenerSupplier    a supplier for a listener to monitor the poll operations
      */
-    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
         this(queueFactory, ConcurrentHashMap::new, appenderListenerSupplier, pollerListenerSupplier);
     }
 
@@ -99,12 +96,8 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param appenderListenerSupplier  a supplier for a listener to monitor the enqueue operations
      * @param pollerListenerSupplier    a supplier for a listener to monitor the poll operations
      */
-    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                final Supplier<? extends Map<Object, Object>> entryMapFactory,
-                                final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-        this(Factories.createQueue(queueFactory), Factories.createMap(entryMapFactory), appenderListenerSupplier,
-                pollerListenerSupplier);
+    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final Supplier<? extends Map<Object, Object>> entryMapFactory, final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+        this(Factories.createQueue(queueFactory), Factories.createMap(entryMapFactory), appenderListenerSupplier, pollerListenerSupplier);
     }
 
     /**
@@ -114,8 +107,7 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param queueFactory the factory to create the backing queue
      * @param allConflationKeys all conflation keys that will ever be used with this conflation queue instance
      */
-    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                final List<? extends K> allConflationKeys) {
+    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final List<? extends K> allConflationKeys) {
         this(queueFactory, allConflationKeys, () -> AppenderListener.NOOP, () -> PollerListener.NOOP);
     }
 
@@ -128,12 +120,8 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param appenderListenerSupplier a supplier for a listener to monitor the enqueue operations
      * @param pollerListenerSupplier a supplier for a listener to monitor the poll operations
      */
-    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                final List<? extends K> allConflationKeys,
-                                final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-        this(Factories.createQueue(queueFactory), Entry.eagerlyInitialiseEntryMap(allConflationKeys, MarkedValue::new),
-                appenderListenerSupplier, pollerListenerSupplier);
+    public EvictConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final List<? extends K> allConflationKeys, final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+        this(Factories.createQueue(queueFactory), Entry.eagerlyInitialiseEntryMap(allConflationKeys, MarkedValue::new), appenderListenerSupplier, pollerListenerSupplier);
     }
 
     /**
@@ -146,9 +134,8 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param <V> the type of elements in the queue
      * @return the new conflation queue instance
      */
-    public static <K extends Enum<K>,V> EvictConflationQueue<K,V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory,
-                                                                                       final Class<K> conflationKeyClass) {
-        return forEnumConflationKey(queueFactory, conflationKeyClass, () -> AppenderListener.NOOP, () -> PollerListener.NOOP);
+    public static <K extends Enum<K>, V> EvictConflationQueue<K, V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory, final Class<K> conflationKeyClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,103 +150,77 @@ public class EvictConflationQueue<K,V> implements ExchangeConflationQueue<K,V> {
      * @param <V> the type of elements in the queue
      * @return the new conflation queue instance
      */
-    public static <K extends Enum<K>,V> EvictConflationQueue<K,V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory,
-                                                                                       final Class<K> conflationKeyClass,
-                                                                                       final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier,
-                                                                                       final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
-        return new EvictConflationQueue<>(
-                Factories.createQueue(queueFactory), Entry.eagerlyInitialiseEntryEnumMap(conflationKeyClass, MarkedValue::new),
-                appenderListenerSupplier, pollerListenerSupplier
-        );
+    public static <K extends Enum<K>, V> EvictConflationQueue<K, V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory, final Class<K> conflationKeyClass, final Supplier<? extends AppenderListener<? super K, ? super V>> appenderListenerSupplier, final Supplier<? extends PollerListener<? super K, ? super V>> pollerListenerSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Appender<K, V> appender() {
-        return appender.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExchangePoller<K, V> poller() {
-        return poller.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return queue.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Contended
     private final static class MarkedValue<V> {
-        enum State {USED, UNUSED}
-        V value;
-        State state = State.UNUSED;
-        MarkedValue<V> initializeWithUsed(final V value) {
-            this.value = Objects.requireNonNull(value);
-            this.state = State.USED;
-            return this;
+
+        enum State {
+
+            USED, UNUSED
         }
+
+        V value;
+
+        State state = State.UNUSED;
+
+        MarkedValue<V> initializeWithUsed(final V value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         MarkedValue<V> initalizeWithUnused(final V value) {
-            this.value = value;//nulls allowed here
-            this.state = State.UNUSED;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         V markUnusedAndRelease() {
-            final V released = value;
-            state = State.UNUSED;
-            value = null;
-            return released;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean isUnused() {
-            return state == State.UNUSED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private final class EvictQueueAppender implements Appender<K,V> {
+    private final class EvictQueueAppender implements Appender<K, V> {
+
         final AppenderListener<? super K, ? super V> appenderListener = appenderListenerSupplier.get();
+
         @Contended
         MarkedValue<V> markedValue = new MarkedValue<>();
+
         @Override
         public V enqueue(final K conflationKey, final V value) {
-            Objects.requireNonNull(value);
-            final Entry<K, MarkedValue<V>> entry = entryMap.computeIfAbsent(conflationKey, k -> new Entry<>(k, new MarkedValue<>()));
-            final MarkedValue<V> newValue = markedValue.initializeWithUsed(value);
-            final MarkedValue<V> oldValue = entry.value.getAndSet(newValue);
-            final AppenderListener.Conflation conflation;
-            if (oldValue.isUnused()) {
-                queue.add(entry);
-                conflation = AppenderListener.Conflation.UNCONFLATED;
-            } else {
-                conflation = AppenderListener.Conflation.EVICTED;
-            }
-            markedValue = oldValue;
-            final V old = oldValue.markUnusedAndRelease();
-            //NOTE: ok if listener throws exception now as it cannot mess up this queue's state
-            appenderListener.enqueued(EvictConflationQueue.this, conflationKey, value, old, conflation);
-            return old;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private final class EvictQueuePoller implements ExchangePoller<K,V> {
+    private final class EvictQueuePoller implements ExchangePoller<K, V> {
+
         final PollerListener<? super K, ? super V> pollerListener = pollerListenerSupplier.get();
+
         @Contended
         MarkedValue<V> markedValue = new MarkedValue<>();
+
         @Override
         public V poll(final BiConsumer<? super K, ? super V> consumer, final V exchange) {
-            final Entry<K,MarkedValue<V>> entry = queue.poll();
-            if (entry != null) {
-                final MarkedValue<V> exchangeValue = markedValue.initalizeWithUnused(exchange);
-                final MarkedValue<V> polledValue = entry.value.getAndSet(exchangeValue);
-                final V value = polledValue.markUnusedAndRelease();
-                markedValue = polledValue;
-                consumer.accept(entry.key, value);
-                pollerListener.polled(EvictConflationQueue.this, entry.key, value);
-                return value;
-            } else {
-                pollerListener.polledButFoundEmpty(EvictConflationQueue.this);
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

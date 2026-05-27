@@ -47,11 +47,6 @@ public interface ExceptionHandler {
      * @return true if work was performed by the step, and false otherwise or if an exception was caught
      */
     default boolean performQuietly(final Loop loop, final Step step) {
-        try {
-            return step.perform();
-        } catch (final Throwable t) {
-            handleException(loop, step, t);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,7 +25,6 @@ package org.tools4j.nobark.loop;
 
 import org.tools4j.nobark.run.ShutdownableThread;
 import org.tools4j.nobark.run.StoppableThread;
-
 import java.util.Objects;
 import java.util.concurrent.ThreadFactory;
 import java.util.function.Function;
@@ -37,8 +36,11 @@ import java.util.function.Function;
 public class Loop implements Runnable {
 
     private final LoopCondition loopCondition;
+
     private final IdleStrategy idleStrategy;
+
     private final ExceptionHandler exceptionHandler;
+
     private final Step[] steps;
 
     /**
@@ -49,10 +51,7 @@ public class Loop implements Runnable {
      * @param exceptionHandler  the handler for step exceptions
      * @param steps             the steps executed in the loop
      */
-    public Loop(final LoopCondition loopCondition,
-                final IdleStrategy idleStrategy,
-                final ExceptionHandler exceptionHandler,
-                final Step... steps) {
+    public Loop(final LoopCondition loopCondition, final IdleStrategy idleStrategy, final ExceptionHandler exceptionHandler, final Step... steps) {
         this.loopCondition = Objects.requireNonNull(loopCondition);
         this.idleStrategy = Objects.requireNonNull(idleStrategy);
         this.exceptionHandler = Objects.requireNonNull(exceptionHandler);
@@ -69,11 +68,8 @@ public class Loop implements Runnable {
      * @param stepProviders     the providers for the steps executed during the loop
      * @return new loop with steps to execute in the normal phase of a process
      */
-    public static Loop mainLoop(final LoopCondition loopCondition,
-                                final IdleStrategy idleStrategy,
-                                final ExceptionHandler exceptionHandler,
-                                final StepProvider... stepProviders) {
-        return new Loop(loopCondition, idleStrategy, exceptionHandler, toSteps(stepProviders, StepProvider::normalStep));
+    public static Loop mainLoop(final LoopCondition loopCondition, final IdleStrategy idleStrategy, final ExceptionHandler exceptionHandler, final StepProvider... stepProviders) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,11 +82,8 @@ public class Loop implements Runnable {
      * @param stepProviders     the providers for the steps executed during the loop
      * @return new loop with steps to execute in the shutdown phase of a process
      */
-    public static Loop shutdownLoop(final LoopCondition loopCondition,
-                                    final IdleStrategy idleStrategy,
-                                    final ExceptionHandler exceptionHandler,
-                                    final StepProvider... stepProviders) {
-        return new Loop(loopCondition, idleStrategy, exceptionHandler, toSteps(stepProviders, StepProvider::shutdownStep));
+    public static Loop shutdownLoop(final LoopCondition loopCondition, final IdleStrategy idleStrategy, final ExceptionHandler exceptionHandler, final StepProvider... stepProviders) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,16 +95,8 @@ public class Loop implements Runnable {
      * @param steps             the steps executed during the loop
      * @return the newly created and started thread running the loop
      */
-    public static StoppableThread start(final IdleStrategy idleStrategy,
-                                        final ExceptionHandler exceptionHandler,
-                                        final ThreadFactory threadFactory,
-                                        final Step... steps) {
-        Objects.requireNonNull(idleStrategy);
-        Objects.requireNonNull(exceptionHandler);
-        Objects.requireNonNull(steps);
-        return StoppableThread.start(
-                running -> new Loop(workDone -> running.keepRunning(), idleStrategy, exceptionHandler, steps),
-                threadFactory);
+    public static StoppableThread start(final IdleStrategy idleStrategy, final ExceptionHandler exceptionHandler, final ThreadFactory threadFactory, final Step... steps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,29 +111,13 @@ public class Loop implements Runnable {
      * @param stepProviders     the providers for the steps executed during the loop
      * @return the newly created and started thread running the loop
      */
-    public static ShutdownableThread start(final IdleStrategy idleStrategy,
-                                           final ExceptionHandler exceptionHandler,
-                                           final ThreadFactory threadFactory,
-                                           final StepProvider... stepProviders) {
-        Objects.requireNonNull(idleStrategy);
-        Objects.requireNonNull(exceptionHandler);
-        Objects.requireNonNull(stepProviders);
-        return ShutdownableThread.start(
-                main -> mainLoop(workDone -> main.keepRunning(), idleStrategy, exceptionHandler, stepProviders),
-                shutdown -> shutdownLoop(workDone -> workDone && shutdown.keepRunning(), IdleStrategy.NO_OP, exceptionHandler, stepProviders),
-                threadFactory);
+    public static ShutdownableThread start(final IdleStrategy idleStrategy, final ExceptionHandler exceptionHandler, final ThreadFactory threadFactory, final StepProvider... stepProviders) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run() {
-        boolean workDone;
-        do {
-            workDone = false;
-            for (final Step step : steps) {
-                workDone |= exceptionHandler.performQuietly(this, step);
-            }
-            idleStrategy.idle(workDone);
-        } while (loopCondition.loopAgain(workDone));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Step[] toSteps(final StepProvider[] providers, final Function<StepProvider, Step> providerInvoker) {

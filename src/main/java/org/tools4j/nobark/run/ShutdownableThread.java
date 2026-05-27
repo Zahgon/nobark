@@ -24,7 +24,6 @@
 package org.tools4j.nobark.run;
 
 import sun.misc.Contended;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -39,12 +38,17 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class ShutdownableThread implements ThreadLike, Shutdownable {
 
     private static final int RUNNING = 0;
+
     private static final int SHUTDOWN = 1;
+
     private static final int SHUTDOWN_NOW = 2;
 
     private final RunnableFactory mainRunnableFactory;
+
     private final RunnableFactory shutdownRunnableFactory;
+
     private final Thread thread;
+
     @Contended
     private final AtomicInteger state = new AtomicInteger(RUNNING);
 
@@ -57,9 +61,7 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
      *                                  the <i>{@link #keepShutdownRunning}</i> condition is passed to the factory as lambda
      * @param threadFactory             the factory to provide the thread
      */
-    protected ShutdownableThread(final RunnableFactory mainRunnableFactory,
-                                 final RunnableFactory shutdownRunnableFactory,
-                                 final ThreadFactory threadFactory) {
+    protected ShutdownableThread(final RunnableFactory mainRunnableFactory, final RunnableFactory shutdownRunnableFactory, final ThreadFactory threadFactory) {
         this.mainRunnableFactory = Objects.requireNonNull(mainRunnableFactory);
         this.shutdownRunnableFactory = Objects.requireNonNull(shutdownRunnableFactory);
         this.thread = threadFactory.newThread(this::run);
@@ -76,10 +78,8 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
      * @param threadFactory             the factory to provide the thread
      * @return the newly created and started shutdownable thread
      */
-    public static ShutdownableThread start(final RunnableFactory mainRunnableFactory,
-                                           final RunnableFactory shutdownRunnableFactory,
-                                           final ThreadFactory threadFactory) {
-        return new ShutdownableThread(mainRunnableFactory, shutdownRunnableFactory, threadFactory);
+    public static ShutdownableThread start(final RunnableFactory mainRunnableFactory, final RunnableFactory shutdownRunnableFactory, final ThreadFactory threadFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void run() {
@@ -91,17 +91,12 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
 
     @Override
     public void shutdown() {
-        state.compareAndSet(RUNNING, SHUTDOWN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public List<Runnable> shutdownNow() {
-        final int shutdownAndNow = SHUTDOWN | SHUTDOWN_NOW;
-        if (!state.compareAndSet(RUNNING, shutdownAndNow)) {
-            state.compareAndSet(SHUTDOWN, shutdownAndNow);
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean keepMainRunning() {
@@ -114,39 +109,22 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
 
     @Override
     public boolean isShutdown() {
-        return (state.get() & SHUTDOWN) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTerminated() {
-        return threadState() == Thread.State.TERMINATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean awaitTermination(final long timeout, final TimeUnit unit) {
-        if (timeout < 0) {
-            throw new IllegalArgumentException("timeout value is negative: " + timeout);
-        }
-        if (isTerminated()) {
-            return true;
-        }
-        final long millis = unit.toMillis(timeout);
-        final long nanos = unit.toNanos(timeout - unit.convert(millis, TimeUnit.MILLISECONDS));
-        try {
-            if (nanos == 0) {
-                thread.join(millis);
-            } else {
-                thread.join(millis, (int) nanos);
-            }
-        } catch (final InterruptedException e) {
-            throw new IllegalStateException("Join interrupted for thread " + thread);
-        }
-        return isTerminated();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Thread.State threadState() {
-        return thread.getState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +132,7 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
      */
     @Override
     public void stop() {
-        shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +140,7 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
      */
     @Override
     public void join(final long millis) {
-        awaitTermination(millis, TimeUnit.MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,6 +151,6 @@ public class ShutdownableThread implements ThreadLike, Shutdownable {
      */
     @Override
     public String toString() {
-        return thread.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

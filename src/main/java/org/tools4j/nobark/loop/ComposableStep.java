@@ -41,8 +41,7 @@ public interface ComposableStep extends Step {
      * @return a composite step performing <i><tt>this</tt></i> and then <i><tt>next</tt></i>
      */
     default ComposableStep then(final Step next) {
-        Objects.requireNonNull(next);
-        return next == NO_OP ? this : () -> perform() | next.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,8 +56,7 @@ public interface ComposableStep extends Step {
      *          <i><tt>next</tt></i>
      */
     default ComposableStep thenIfPerformed(final Step next) {
-        Objects.requireNonNull(next);
-        return next == NO_OP ? this : () -> perform() && (true | next.perform());//NOTE: true is needed for correctness
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +71,7 @@ public interface ComposableStep extends Step {
      *          <i><tt>next</tt></i>
      */
     default ComposableStep thenIfNotPerformed(final Step next) {
-        Objects.requireNonNull(next);
-        return next == NO_OP ? this : () -> perform() || next.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,8 +85,7 @@ public interface ComposableStep extends Step {
      *          for step coposition
      */
     static ComposableStep create(final Step step) {
-        Objects.requireNonNull(step);
-        return step == NO_OP ? NO_OP : (step instanceof ComposableStep ? (ComposableStep)step : step::perform);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,12 +98,7 @@ public interface ComposableStep extends Step {
      * @see #NO_OP
      */
     static ComposableStep composite(final Step... components) {
-        Objects.requireNonNull(components);
-        ComposableStep result = NO_OP;
-        for (final Step component : components) {
-            result = result.then(component);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,26 +106,25 @@ public interface ComposableStep extends Step {
      * methods are optimised to eliminate no-OP steps.
      */
     ComposableStep NO_OP = new ComposableStep() {
+
         @Override
         public boolean perform() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ComposableStep then(final Step next) {
-            return ComposableStep.create(next);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ComposableStep thenIfPerformed(final Step next) {
-            Objects.requireNonNull(next);
-            return NO_OP;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ComposableStep thenIfNotPerformed(final Step next) {
-            return ComposableStep.create(next);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
-
 }

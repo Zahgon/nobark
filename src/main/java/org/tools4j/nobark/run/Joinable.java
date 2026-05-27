@@ -29,6 +29,7 @@ package org.tools4j.nobark.run;
  */
 @FunctionalInterface
 public interface Joinable {
+
     /**
      * Waits for this Joinable to die.
      *
@@ -44,7 +45,7 @@ public interface Joinable {
      * @see Thread#join()
      */
     default void join() {
-        join(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

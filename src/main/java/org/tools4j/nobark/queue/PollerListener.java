@@ -36,7 +36,7 @@ import java.util.function.Supplier;
  * @param <V> the type of values in the queue
  */
 @FunctionalInterface
-public interface PollerListener<K,V> {
+public interface PollerListener<K, V> {
 
     /**
      * Called whenever a value is polled via any of the {@link ConflationQueue.Poller#poll() poll} methods.  By default
@@ -57,13 +57,14 @@ public interface PollerListener<K,V> {
      * @param queue the conflation queue, sometimes useful to record queue size metrics, never null
      */
     default void polledButFoundEmpty(final ConflationQueue<? extends K, ? extends V> queue) {
-        polled(queue, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Constant for a no-op listener.
      */
-    PollerListener<Object,Object> NOOP = (q, k, v) -> {};
+    PollerListener<Object, Object> NOOP = (q, k, v) -> {
+    };
 
     /**
      * Creates a poller listener that delegates to thread-local listener instances created on demand by the given
@@ -75,9 +76,8 @@ public interface PollerListener<K,V> {
      * @param <V> the type of values in the queue
      * @return a listener that delegates to thread-local listener instances
      */
-    static <K,V> PollerListener<K,V> threadLocal(final Supplier<? extends PollerListener<K,V>> listenerSupplier) {
-        final ThreadLocal<PollerListener<K,V>> threadLocal = ThreadLocal.withInitial(listenerSupplier);
-        return (q,k,v) -> threadLocal.get().polled(q,k,v);
+    static <K, V> PollerListener<K, V> threadLocal(final Supplier<? extends PollerListener<K, V>> listenerSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +90,7 @@ public interface PollerListener<K,V> {
      * @param <L> the poller listener (sub-)type
      * @return a supplier creating thread-local listener instances
      */
-    static <L extends PollerListener<?,?>> Supplier<L> threadLocalSupplier(final Supplier<L> listenerSupplier) {
-        return ThreadLocal.withInitial(listenerSupplier)::get;
+    static <L extends PollerListener<?, ?>> Supplier<L> threadLocalSupplier(final Supplier<L> listenerSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

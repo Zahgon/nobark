@@ -45,23 +45,24 @@ import java.util.function.Supplier;
  * @param <K> the type of the conflation key
  * @param <V> the type of elements in the queue
  */
-public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
-    private final Queue<Entry<K,V>> queue;
-    private final Map<K,Entry<K,V>> entryMap;
+public class AtomicConflationQueue<K, V> implements ConflationQueue<K, V> {
 
-    private final Appender<K,V> appender = new AtomicQueueAppender();
-    private final Poller<K,V> poller = new AtomicQueuePoller();
+    private final Queue<Entry<K, V>> queue;
+
+    private final Map<K, Entry<K, V>> entryMap;
+
+    private final Appender<K, V> appender = new AtomicQueueAppender();
+
+    private final Poller<K, V> poller = new AtomicQueuePoller();
 
     private final AppenderListener<? super K, ? super V> appenderListener;
+
     private final PollerListener<? super K, ? super V> pollerListener;
 
-    private AtomicConflationQueue(final Queue<Entry<K,V>> queue,
-                                  final Map<K,Entry<K,V>> entryMap,
-                                  final AppenderListener<? super K, ? super V> appenderListener,
-                                  final PollerListener<? super K, ? super V> pollerListener) {
+    private AtomicConflationQueue(final Queue<Entry<K, V>> queue, final Map<K, Entry<K, V>> entryMap, final AppenderListener<? super K, ? super V> appenderListener, final PollerListener<? super K, ? super V> pollerListener) {
         this.queue = Objects.requireNonNull(queue);
         this.entryMap = Objects.requireNonNull(entryMap);
-        this.appenderListener= Objects.requireNonNull(appenderListener);
+        this.appenderListener = Objects.requireNonNull(appenderListener);
         this.pollerListener = Objects.requireNonNull(pollerListener);
     }
 
@@ -81,9 +82,7 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param appenderListener a listener to monitor the enqueue operations
      * @param pollerListener a listener to monitor the poll operations
      */
-    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                 final AppenderListener<? super K, ? super V> appenderListener,
-                                 final PollerListener<? super K, ? super V> pollerListener) {
+    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final AppenderListener<? super K, ? super V> appenderListener, final PollerListener<? super K, ? super V> pollerListener) {
         this(queueFactory, ConcurrentHashMap::new, appenderListener, pollerListener);
     }
 
@@ -95,10 +94,7 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param appenderListener  a listener to monitor the enqueue operations
      * @param pollerListener    a listener to monitor the poll operations
      */
-    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                 final Supplier<? extends Map<Object, Object>> entryMapFactory,
-                                 final AppenderListener<? super K, ? super V> appenderListener,
-                                 final PollerListener<? super K, ? super V> pollerListener) {
+    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final Supplier<? extends Map<Object, Object>> entryMapFactory, final AppenderListener<? super K, ? super V> appenderListener, final PollerListener<? super K, ? super V> pollerListener) {
         this(Factories.createQueue(queueFactory), Factories.createMap(entryMapFactory), appenderListener, pollerListener);
     }
 
@@ -109,8 +105,7 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param queueFactory the factory to create the backing queue
      * @param allConflationKeys all conflation keys that will ever be used with this conflation queue instance
      */
-    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                 final List<? extends K> allConflationKeys) {
+    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final List<? extends K> allConflationKeys) {
         this(queueFactory, allConflationKeys, AppenderListener.NOOP, PollerListener.NOOP);
     }
 
@@ -123,12 +118,8 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param appenderListener a listener to monitor the enqueue operations
      * @param pollerListener a listener to monitor the poll operations
      */
-    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory,
-                                 final List<? extends K> allConflationKeys,
-                                 final AppenderListener<? super K, ? super V> appenderListener,
-                                 final PollerListener<? super K, ? super V> pollerListener) {
-        this(Factories.createQueue(queueFactory), Entry.eagerlyInitialiseEntryMap(allConflationKeys, () -> null),
-                appenderListener, pollerListener);
+    public AtomicConflationQueue(final Supplier<? extends Queue<Object>> queueFactory, final List<? extends K> allConflationKeys, final AppenderListener<? super K, ? super V> appenderListener, final PollerListener<? super K, ? super V> pollerListener) {
+        this(Factories.createQueue(queueFactory), Entry.eagerlyInitialiseEntryMap(allConflationKeys, () -> null), appenderListener, pollerListener);
     }
 
     /**
@@ -141,9 +132,8 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param <V> the type of elements in the queue
      * @return the new conflation queue instance
      */
-    public static <K extends Enum<K>,V> AtomicConflationQueue<K,V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory,
-                                                                                        final Class<K> conflationKeyClass) {
-        return forEnumConflationKey(queueFactory, conflationKeyClass, AppenderListener.NOOP, PollerListener.NOOP);
+    public static <K extends Enum<K>, V> AtomicConflationQueue<K, V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory, final Class<K> conflationKeyClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,60 +148,38 @@ public class AtomicConflationQueue<K,V> implements ConflationQueue<K,V> {
      * @param <V> the type of elements in the queue
      * @return the new conflation queue instance
      */
-    public static <K extends Enum<K>,V> AtomicConflationQueue<K,V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory,
-                                                                                        final Class<K> conflationKeyClass,
-                                                                                        final AppenderListener<? super K, ? super V> appenderListener,
-                                                                                        final PollerListener<? super K, ? super V> pollerListener) {
-        return new AtomicConflationQueue<>(Factories.createQueue(queueFactory),
-                Entry.eagerlyInitialiseEntryEnumMap(conflationKeyClass, () -> null), appenderListener, pollerListener);
+    public static <K extends Enum<K>, V> AtomicConflationQueue<K, V> forEnumConflationKey(final Supplier<? extends Queue<Object>> queueFactory, final Class<K> conflationKeyClass, final AppenderListener<? super K, ? super V> appenderListener, final PollerListener<? super K, ? super V> pollerListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Appender<K, V> appender() {
-        return appender;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Poller<K, V> poller() {
-        return poller;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return queue.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private final class AtomicQueueAppender implements Appender<K,V> {
+    private final class AtomicQueueAppender implements Appender<K, V> {
+
         @Override
         public V enqueue(final K conflationKey, final V value) {
-            Objects.requireNonNull(value);
-            final Entry<K,V> entry = entryMap.computeIfAbsent(conflationKey, k -> new Entry<>(k, null));
-            final V old = entry.value.getAndSet(value);
-            final AppenderListener.Conflation conflation;
-            if (old == null) {
-                queue.add(entry);
-                conflation = AppenderListener.Conflation.UNCONFLATED;
-            } else {
-                conflation = AppenderListener.Conflation.EVICTED;
-            }
-            appenderListener.enqueued(AtomicConflationQueue.this, conflationKey, value, old, conflation);
-            return old;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private final class AtomicQueuePoller implements Poller<K,V> {
+    private final class AtomicQueuePoller implements Poller<K, V> {
+
         @Override
         public V poll(final BiConsumer<? super K, ? super V> consumer) {
-            final Entry<K,V> entry = queue.poll();
-            if (entry != null) {
-                final V value = entry.value.getAndSet(null);
-                consumer.accept(entry.key, value);
-                pollerListener.polled(AtomicConflationQueue.this, entry.key, value);
-                return value;
-            } else {
-                pollerListener.polledButFoundEmpty(AtomicConflationQueue.this);
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -45,8 +45,7 @@ public interface ThreadState {
      *          {@link Thread.State#TERMINATED TERMINATED}
      */
     default boolean isRunning() {
-        final Thread.State state = threadState();
-        return state != Thread.State.NEW & state != Thread.State.TERMINATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +54,6 @@ public interface ThreadState {
      * @return  true if {@link #threadState() thread state} is {@link Thread.State#TERMINATED TERMINATED}
      */
     default boolean isTerminated() {
-        return threadState() == Thread.State.TERMINATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
